@@ -1,0 +1,2 @@
+1.17.1 - Patched Wall Glitch, Cheats for ghost and levels now require "lshift" to be held for activation
+1.17.2 - Unpatched Wall Glitch, changed ending asset names to match naming for other assets
