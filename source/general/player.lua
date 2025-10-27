@@ -629,6 +629,10 @@ function PlayerRespawn(dt)
         frog.death.frame = 1
     else
         UpdatePlayerDeathAnimation(dt)
+        if Map.currentLevel == 0 and Player.checkpoint == false then
+            SpeedrunTimer = 0
+            Minutes = 0
+        end
     end
 end
 

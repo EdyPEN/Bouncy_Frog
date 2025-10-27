@@ -32,6 +32,10 @@ function PausedSelect()
         elseif choice == "Main Menu" then
             GameState = StateMainMenu
             Paused.currentSelection = 1
+            Map.currentLevel = 1
+            if CurrentMusic == MusicSpeed and SpeedrunMode == false then
+                MusicShift = true
+            end
         end
     end
 end

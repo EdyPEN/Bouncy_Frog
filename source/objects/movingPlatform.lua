@@ -59,6 +59,8 @@ function UpdateMovingPlatforms(dt)
         local horizontalVelocity = platform.movingRight * platform.horizontalMoveForce
         local verticalVelocity = platform.movingUp * platform.verticalMoveForce
         platform.body:setLinearVelocity(horizontalVelocity, verticalVelocity)
+
+        -- Animation
         if platform.type == "movingPlatform1" then
             platform.timer = platform.timer + dt
             if platform.timer > platform.framerate then

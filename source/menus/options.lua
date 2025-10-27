@@ -37,7 +37,11 @@ end
 function OptionsSelect()
     local choice = Options.options[Options.currentSelection]
     if choice == "Volume" then
-        print("Volume")
+        if Volume > 0 then
+            Volume = 0
+        else
+            Volume = 1
+        end
     elseif choice == "Timer" then
         SpeedrunMode = not SpeedrunMode
         MusicShift = true

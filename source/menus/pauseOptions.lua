@@ -40,10 +40,16 @@ end
 function PauseOptionsSelect()
     local choice = PauseOptions.options[PauseOptions.currentSelection]
     if choice == "Volume" then
-        print("Volume")
+        if Volume > 0 then
+            Volume = 0
+        else
+            Volume = 1
+        end
     elseif choice == "Timer" then
         SpeedrunMode = not SpeedrunMode
-        MusicShift = true
+        if Map.currentLevel ~= 0 then
+            MusicShift = true
+        end
     elseif choice == "Back" then
         PauseOptionsBack()
     end

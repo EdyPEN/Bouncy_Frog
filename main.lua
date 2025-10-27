@@ -22,8 +22,8 @@ local targetDeltaTime = 1 / targetFPS
 ScreenWidth = love.graphics.getWidth()
 
 SpeedrunMode = false
-local speedrunTimer = 0
-local minutes = 0 -- This is used in the draw and StartGameplay functions maybe it could have been defined in a better place but Idk
+SpeedrunTimer = 0
+Minutes = 0 -- This is used in the draw and StartGameplay functions maybe it could have been defined in a better place but Idk
 
 Volume = 1
 
@@ -66,7 +66,7 @@ function love.load()
 end
 
 function love.update(dt)
-    if SpeedrunMode == true then
+    if SpeedrunMode == true or Map.currentLevel == 0 then
         if MusicShift == true then
             love.audio.stop(CurrentMusic)
             MusicShift = false
@@ -88,7 +88,9 @@ function love.update(dt)
     -- Pausing and Unpausing
     if GameState == StateGameplay then
         if Player.finish == false and Player.lose == false then
-            speedrunTimer = speedrunTimer + dt
+            if Player.alive == true then
+                SpeedrunTimer = SpeedrunTimer + dt
+            end
             World:update(dt)
             UpdateMap()
             UpdatePlayer(dt)
@@ -127,7 +129,7 @@ function love.draw()
         OptionsDraw()
     elseif GameState == StateGameplay or GameState == StatePaused or GameState == StatePausedOptions then
         -- Timer Calculations
-        local integer = math.floor(speedrunTimer)
+        local integer = math.floor(SpeedrunTimer)
         local tens = math.floor(integer/10)
         local units = 0
         if tens > 0 then
@@ -135,16 +137,16 @@ function love.draw()
         else
             units = integer
         end
-        if speedrunTimer >= 59 then
-            speedrunTimer = 0
-            minutes = minutes + 1
+        if SpeedrunTimer >= 59 then
+            SpeedrunTimer = 0
+            Minutes = Minutes + 1
         end
-        local decimal = math.max(math.floor((speedrunTimer - integer) * 10), 0)
+        local decimal = math.max(math.floor((SpeedrunTimer - integer) * 10), 0)
         if Player.lose == true then -- Weird Ending (???)
             love.graphics.setColor(1, 1, 1)
             love.graphics.draw(AssetEndingWeird)
             love.graphics.setColor(0, 0, 0)
-            PrintText("Weird", minutes, integer, decimal, 900, 300)
+            PrintText("Weird", Minutes, integer, decimal, 900, 300)
         else
             if Player.finish == true then
                 if SpeedrunMode == true then
@@ -152,25 +154,25 @@ function love.draw()
                         love.graphics.setColor(1, 1, 1)
                         love.graphics.draw(AssetEndingSad)
                         love.graphics.setColor(0, 0, 0)
-                        PrintText("FilthyCheater", minutes, integer, decimal, 750, 50)
+                        PrintText("FilthyCheater", Minutes, integer, decimal, 750, 50)
                     else
-                        if minutes < 4 then -- Speedster Ending (beat the game under 4 minutes)
+                        if Minutes < 4 then -- Speedster Ending (beat the game under 4 minutes)
                             love.graphics.setColor(1, 1, 1)
                             love.graphics.draw(AssetEnding)
                             love.graphics.setColor(0, 0, 0)
-                            PrintText("Speedster", minutes, integer, decimal, 750, 50)
+                            PrintText("Speedster", Minutes, integer, decimal, 750, 50)
                         else -- Normal Ending (beat the game)
                             love.graphics.setColor(1, 1, 1)
                             love.graphics.draw(AssetEnding)
                             love.graphics.setColor(0, 0, 0)
-                            PrintText("NormalTimer", minutes, integer, decimal, 750, 50)
+                            PrintText("NormalTimer", Minutes, integer, decimal, 750, 50)
                         end
                     end
                 else -- Normal Ending (beat the game)
                     love.graphics.setColor(1, 1, 1)
                     love.graphics.draw(AssetEnding)
                     love.graphics.setColor(0, 0, 0)
-                    PrintText("Normal", minutes, integer, decimal, 750, 50)
+                    PrintText("Normal", Minutes, integer, decimal, 750, 50)
                 end
             else
                 -- Normal Gameplay
@@ -191,10 +193,10 @@ function love.draw()
                         local textY = timerPosition.y + 25
                         love.graphics.setColor(1, 1, 1)
                         love.graphics.print("Timer", textX, textY)
-                        if minutes < 10 then
-                            love.graphics.printf("0"..minutes, textX - 80, textY, 200, "right")
+                        if Minutes < 10 then
+                            love.graphics.printf("0"..Minutes, textX - 80, textY, 200, "right")
                         else
-                            love.graphics.printf(minutes, textX - 80, textY, 200, "right")
+                            love.graphics.printf(Minutes, textX - 80, textY, 200, "right")
                         end
                         love.graphics.print(":", textX + 120, textY)
                         love.graphics.printf(tens, textX + 38, textY, 200, "center")
@@ -218,10 +220,10 @@ function love.draw()
                         local textY = timerPosition.y + 25
                         love.graphics.setColor(1, 1, 1)
                         love.graphics.print("Timer", textX, textY)
-                        if minutes < 10 then
-                            love.graphics.printf("0"..minutes, textX - 80, textY, 200, "right")
+                        if Minutes < 10 then
+                            love.graphics.printf("0"..Minutes, textX - 80, textY, 200, "right")
                         else
-                            love.graphics.printf(minutes, textX - 80, textY, 200, "right")
+                            love.graphics.printf(Minutes, textX - 80, textY, 200, "right")
                         end
                         love.graphics.print(":", textX + 120, textY)
                         love.graphics.printf(tens, textX + 38, textY, 200, "center")
@@ -262,8 +264,8 @@ function love.keypressed(key)
                 Map.currentLevel = 1
                 Player.checkpoint = false
                 ResetMap()
-                speedrunTimer = 0
-                minutes = 0
+                SpeedrunTimer = 0
+                Minutes = 0
                 Player.win = false
                 Player.finish = false
                 if SpeedrunMode == false then
@@ -280,6 +282,13 @@ function love.keypressed(key)
     elseif GameState == StatePausedOptions then
         PauseOptionsKeyPressed(key)
     end
+    if key == "m" then
+        if Volume > 0 then
+            Volume = 0
+        else
+            Volume = 1
+        end
+    end
 end
 
 function BeginContact(fixtureA, fixtureB, contact)
@@ -291,12 +300,16 @@ function EndContact(fixtureA, fixtureB, contact)
 end
 
 function StartGameplay()
-    Map.currentLevel = 1
+    if Map.currentLevel == 0 then
+        Map.currentLevel = 0
+    else
+        Map.currentLevel = 1
+    end
     Player.checkpoint = false
     Player.alive = true
     ResetMap()
-    speedrunTimer = 0
-    minutes = 0
+    SpeedrunTimer = 0
+    Minutes = 0
     Player.win = false
     Player.finish = false
     FilthyCheater = false

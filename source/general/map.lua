@@ -45,6 +45,7 @@ function UpdateMap()
             Player.finish = true
         elseif Map.currentLevel == 0 then
             Player.lose = true
+            Map.currentLevel = 1
         else
             NextMap()
             Player.win = false
@@ -58,6 +59,11 @@ function UpdateMap()
         ResetPlayerPosition()
         FilthyCheater = false
         Player.secret = false
+        SpeedrunTimer = 0
+        Minutes = 0
+        if CurrentMusic == Music then
+            MusicShift = true
+        end
     end
 end
 
@@ -106,6 +112,11 @@ function SelectMap(key)
                 ResetPlayerPosition()
                 FilthyCheater = false
                 Player.secret = false
+                SpeedrunTimer = 0
+                Minutes = 0
+                if CurrentMusic == Music then
+                    MusicShift = true
+                end
             end
         end
     end
