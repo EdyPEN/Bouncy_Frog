@@ -1,2 +1,10 @@
+Finished Changes
 1.17.1 - Patched Wall Glitch, Cheats for ghost and levels now require "lshift" to be held for activation
 1.17.2 - Unpatched Wall Glitch, changed ending asset names to match naming for other assets
+1.18.1 - Game can load level 0 when the player interacts with the "lose" object or shift + 0 is pressed. Level can end and send to weird ending with no issues.
+
+
+Planned changes
+1.18.1 - Do all code setup necessary for level 6
+1.18.2 - Make level 6
+1.18.3 - Test to hell and back

@@ -72,6 +72,7 @@ function CreatePlayer(World)
     Player.wallContacts = 0
     Player.alive = true
     Player.win = false
+    Player.secret = false
     Player.lose = false
     Player.finish = false
     Player.ghost = false
@@ -251,7 +252,7 @@ function PlayerBeginContact(fixtureA, fixtureB, contact)
             Player.checkpoint = true
             Player.checkpointPosition = vector2.new(otherBody:getPosition())
         elseif otherFixture:getUserData() == "lose" then
-            Player.lose = true
+            Player.secret = true
         elseif otherFixture:getUserData() == "horizontalCameraSwitch" and Camera.horizontal == false then
             Camera.horizontal = true
             ResetCamera()

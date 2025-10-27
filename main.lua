@@ -144,7 +144,7 @@ function love.draw()
             love.graphics.setColor(1, 1, 1)
             love.graphics.draw(AssetEndingWeird)
             love.graphics.setColor(0, 0, 0)
-            PrintText("Weird", minutes, integer, decimal, 911, 300)
+            PrintText("Weird", minutes, integer, decimal, 900, 300)
         else
             if Player.finish == true then
                 if SpeedrunMode == true then
@@ -173,31 +173,61 @@ function love.draw()
                     PrintText("Normal", minutes, integer, decimal, 750, 50)
                 end
             else
-                local CameraPosition = GetCameraPosition()
-                love.graphics.setColor(1, 1, 1)
-                DrawMap(-Camera.position.x + love.graphics.getWidth() / 2 - 12.5, -Camera.position.y)
-                Map.level:draw(-Camera.position.x + love.graphics.getWidth() / 2 - 12.5, -Camera.position.y)
-                DrawCamera()
-                DrawCheckpoint()
-                DrawMovingPlatforms()
-                DrawEnemies()
-                DrawPlayer()
-                if SpeedrunMode == true then
-                    local timerPosition = vector2.new(CameraPosition.x + love.graphics.getWidth() / 4  , CameraPosition.y + 50)
-                    love.graphics.draw(AssetTimerUI, timerPosition.x, timerPosition.y)
-                    local textX = timerPosition.x + 22
-                    local textY = timerPosition.y + 25
-                    love.graphics.setColor(1, 1, 1)
-                    love.graphics.print("Timer", textX, textY)
-                    if minutes < 10 then
-                        love.graphics.printf("0"..minutes, textX - 80, textY, 200, "right")
-                    else
-                        love.graphics.printf(minutes, textX - 80, textY, 200, "right")
+                -- Normal Gameplay
+                if Map.currentLevel == 0 then
+                    local CameraPosition = GetCameraPosition()
+                    love.graphics.setBackgroundColor(0.6, 0.6, 0.5)
+                    love.graphics.setColor(0.4, 0.4, 0.3)
+                    Map.level:draw(-Camera.position.x + love.graphics.getWidth() / 2 - 12.5, -Camera.position.y)
+                    DrawCamera()
+                    DrawCheckpoint()
+                    DrawMovingPlatforms()
+                    DrawEnemies()
+                    DrawPlayer()
+                    if SpeedrunMode == true then
+                        local timerPosition = vector2.new(CameraPosition.x + love.graphics.getWidth() / 4  , CameraPosition.y + 50)
+                        love.graphics.draw(AssetTimerUI, timerPosition.x, timerPosition.y)
+                        local textX = timerPosition.x + 22
+                        local textY = timerPosition.y + 25
+                        love.graphics.setColor(1, 1, 1)
+                        love.graphics.print("Timer", textX, textY)
+                        if minutes < 10 then
+                            love.graphics.printf("0"..minutes, textX - 80, textY, 200, "right")
+                        else
+                            love.graphics.printf(minutes, textX - 80, textY, 200, "right")
+                        end
+                        love.graphics.print(":", textX + 120, textY)
+                        love.graphics.printf(tens, textX + 38, textY, 200, "center")
+                        love.graphics.printf(units, textX + 57, textY, 200, "center")
+                        love.graphics.print("." .. decimal, textX + 165, textY)
                     end
-                    love.graphics.print(":", textX + 120, textY)
-                    love.graphics.printf(tens, textX + 38, textY, 200, "center")
-                    love.graphics.printf(units, textX + 57, textY, 200, "center")
-                    love.graphics.print("." .. decimal, textX + 165, textY)
+                else
+                    local CameraPosition = GetCameraPosition()
+                    love.graphics.setColor(1, 1, 1)
+                    DrawMap(-Camera.position.x + love.graphics.getWidth() / 2 - 12.5, -Camera.position.y)
+                    Map.level:draw(-Camera.position.x + love.graphics.getWidth() / 2 - 12.5, -Camera.position.y)
+                    DrawCamera()
+                    DrawCheckpoint()
+                    DrawMovingPlatforms()
+                    DrawEnemies()
+                    DrawPlayer()
+                    if SpeedrunMode == true then
+                        local timerPosition = vector2.new(CameraPosition.x + love.graphics.getWidth() / 4  , CameraPosition.y + 50)
+                        love.graphics.draw(AssetTimerUI, timerPosition.x, timerPosition.y)
+                        local textX = timerPosition.x + 22
+                        local textY = timerPosition.y + 25
+                        love.graphics.setColor(1, 1, 1)
+                        love.graphics.print("Timer", textX, textY)
+                        if minutes < 10 then
+                            love.graphics.printf("0"..minutes, textX - 80, textY, 200, "right")
+                        else
+                            love.graphics.printf(minutes, textX - 80, textY, 200, "right")
+                        end
+                        love.graphics.print(":", textX + 120, textY)
+                        love.graphics.printf(tens, textX + 38, textY, 200, "center")
+                        love.graphics.printf(units, textX + 57, textY, 200, "center")
+                        love.graphics.print("." .. decimal, textX + 165, textY)
+                    end
                 end
                 if GameState == StatePaused then
                     PausedDraw()
