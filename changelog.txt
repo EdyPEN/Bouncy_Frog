@@ -4,6 +4,8 @@ Finished Changes
 1.18.1 - Game can load level 0 when the player interacts with the "lose" object or shift + 0 is pressed. Level can end and send to weird ending with no issues.
 1.18.2 - Pressing a confirm key on the Volume option or "M" anywhere mutes or maximizes it. First Level 0 Screen Complete.
 Made shift + r on level 0 reset to the beginning of the level and reset the timer. Make Timer Reset Upon entering or restarting level 0, Timer stops during death animation.
+Can now move diagonally in ghost mode, ghost mode no longer goes up when holding space, holding space in ghost mode makes it faster.
+Improved level design in level 2.
 
 
 Planned changes

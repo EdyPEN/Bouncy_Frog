@@ -433,19 +433,32 @@ function PlayerGhost()
     Player.body:setGravityScale(0)
     Player.fixture:setSensor(true)
     Player.fixture:setUserData("ghost")
-    Player.body:setLinearVelocity(0,0)
+
+    local xInput, yInput
     if love.keyboard.isDown("right") or love.keyboard.isDown("d") then
-        Player.body:setLinearVelocity(1000, 0)
+        xInput = 1
+    elseif love.keyboard.isDown("left") or love.keyboard.isDown("a") then
+        xInput = -1
+    else
+        xInput = 0
     end
-    if love.keyboard.isDown("left") or love.keyboard.isDown("a") then
-        Player.body:setLinearVelocity(-1000, 0)
+
+    if love.keyboard.isDown("up") or love.keyboard.isDown("w") then
+        yInput = -1
+    elseif love.keyboard.isDown("down") or love.keyboard.isDown("s") then
+        yInput = 1
+    else
+        yInput = 0
     end
-    if love.keyboard.isDown("up") or love.keyboard.isDown("w") or love.keyboard.isDown("space") then
-        Player.body:setLinearVelocity(0, -1000)
+
+    local ghostSpeed = 1
+    if love.keyboard.isDown("space") then
+        ghostSpeed = 2
+    else
+        ghostSpeed = 1
     end
-    if love.keyboard.isDown("down") or love.keyboard.isDown("s") then
-        Player.body:setLinearVelocity(0, 1000)
-    end
+
+    Player.body:setLinearVelocity(xInput * 750 * ghostSpeed, yInput * 750 * ghostSpeed)
 end
 
 -- Animatios
