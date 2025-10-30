@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="480" height="432" tilewidth="20" tileheight="20" infinite="0" nextlayerid="6" nextobjectid="1754">
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="480" height="432" tilewidth="20" tileheight="20" infinite="0" nextlayerid="6" nextobjectid="1755">
  <editorsettings>
   <export target="Level5.lua" format="lua"/>
  </editorsettings>
@@ -2942,7 +2942,7 @@
   </object>
  </objectgroup>
  <objectgroup color="#aa0000" id="3" name="entity" visible="0">
-  <object id="520" name="Win" type="win" x="8720" y="0" width="220" height="380"/>
+  <object id="520" name="Win" type="win" x="8680" y="300" width="80" height="60"/>
   <object id="521" name="Mosquito" type="enemy" x="7220" y="1540" width="40" height="40">
    <properties>
     <property name="direction" value="vertical"/>

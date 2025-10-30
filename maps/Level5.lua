@@ -10,7 +10,7 @@ return {
   tilewidth = 20,
   tileheight = 20,
   nextlayerid = 6,
-  nextobjectid = 1754,
+  nextobjectid = 1755,
   properties = {},
   tilesets = {
     {
@@ -7313,10 +7313,10 @@ return {
           name = "Win",
           type = "win",
           shape = "rectangle",
-          x = 8720,
-          y = 0,
-          width = 220,
-          height = 380,
+          x = 8680,
+          y = 300,
+          width = 80,
+          height = 60,
           rotation = 0,
           visible = true,
           properties = {}
